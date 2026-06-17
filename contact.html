@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | FinOps Domain</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header page-header">
+      <a class="brand" href="index.html" aria-label="FinOps Domain home"><span class="brand-mark">F</span><span>FinOps Domain</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="about.html">About</a>
+        <a href="profile.html">Profile</a>
+        <a href="services.html">Services</a>
+        <a href="index.html#command">Command</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero">
+        <p class="eyebrow">Contact</p>
+        <h1>Start a financial DevOps project with clear goals and controls.</h1>
+        <p>Share the domain, application type, and current delivery challenge. The page stores nothing; it prepares a clear request message for your team.</p>
+      </section>
+      <section class="contact-section">
+        <form class="contact-form" id="contactForm">
+          <label>Name<input type="text" name="name" placeholder="Your name" required /></label>
+          <label>Email<input type="email" name="email" placeholder="you@example.com" required /></label>
+          <label>Project Type<select name="type"><option>Banking application</option><option>Payment platform</option><option>Cloud migration</option><option>DevSecOps setup</option></select></label>
+          <label>Message<textarea name="message" rows="5" placeholder="Tell us what you want to build"></textarea></label>
+          <button class="button primary" type="submit">Prepare Request</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+        <aside class="contact-panel">
+          <h2>Project Checklist</h2>
+          <div class="gate-list">
+            <span>Application domain</span>
+            <span>Cloud or on-prem setup</span>
+            <span>Current CI/CD maturity</span>
+            <span>Monitoring tools</span>
+            <span>Security requirements</span>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer"><span>FinOps Domain</span><span>Secure financial platform delivery</span></footer>
+    <script src="script.js"></script>
+  </body>
+</html>
