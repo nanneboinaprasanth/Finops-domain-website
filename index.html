@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FinOps Domain | Secure Financial Platforms</title>
+    <meta name="description" content="Reliable DevOps for banking, payments, and finance platforms. Build, deploy, monitor, and secure mission-critical financial applications." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self';" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -52,7 +56,7 @@
         <aside class="hero-terminal" aria-label="Live financial operations preview">
           <div class="terminal-top">
             <span>LiveOps</span>
-            <strong>All systems clear</strong>
+            <strong class="typewriter" data-text="All systems clear"></strong>
           </div>
           <div class="terminal-grid">
             <div>
@@ -98,11 +102,11 @@
 
       <section class="stats" aria-label="Financial platform highlights">
         <div>
-          <strong>99.9%</strong>
+          <strong><span class="counter" data-target="99.9" data-decimals="1">0.0</span>%</strong>
           <span>availability focus</span>
         </div>
         <div>
-          <strong>24/7</strong>
+          <strong><span class="counter" data-target="24" data-decimals="0">0</span>/7</strong>
           <span>monitoring posture</span>
         </div>
         <div>
@@ -183,7 +187,32 @@
               <span>Transaction Flow</span>
               <strong>Live</strong>
             </div>
-            <canvas id="flowCanvas" width="760" height="360" aria-label="Animated transaction flow map"></canvas>
+            <div class="advanced-animated-flow" aria-label="Advanced animated transaction data flow">
+              <div class="map-node" style="top: 40%; left: 15%;">
+                <div class="map-icon">C</div>
+                <span>Client App</span>
+              </div>
+              <div class="map-node" style="top: 20%; left: 45%;">
+                <div class="map-icon">G</div>
+                <span>API Gateway</span>
+              </div>
+              <div class="map-node" style="top: 65%; left: 60%;">
+                <div class="map-icon">R</div>
+                <span>Risk Engine</span>
+              </div>
+              <div class="map-node" style="top: 45%; left: 85%;">
+                <div class="map-icon">L</div>
+                <span>Core Ledger</span>
+              </div>
+              <svg class="flow-connections" width="100%" height="100%" viewBox="0 0 760 360" preserveAspectRatio="none">
+                <path class="flow-track" d="M114 144 Q 228 80, 342 72"></path>
+                <path class="flow-data" d="M114 144 Q 228 80, 342 72"></path>
+                <path class="flow-track" d="M342 72 Q 456 150, 456 234"></path>
+                <path class="flow-data" d="M342 72 Q 456 150, 456 234"></path>
+                <path class="flow-track" d="M456 234 Q 570 200, 646 162"></path>
+                <path class="flow-data" d="M456 234 Q 570 200, 646 162"></path>
+              </svg>
+            </div>
           </div>
           <div class="ops-panel risk-panel">
             <div class="panel-head">
@@ -203,13 +232,31 @@
               <span>Compliance Gates</span>
               <strong>6/6</strong>
             </div>
-            <div class="gate-list">
-              <span>Secrets scan</span>
-              <span>SAST passed</span>
-              <span>Audit log active</span>
-              <span>Rollback ready</span>
-              <span>Approver verified</span>
-              <span>Change ticket linked</span>
+            <div class="gate-list" id="gateList">
+              <div class="gate-item" data-status="pending">
+                <span class="gate-name">AML Check Verified</span>
+                <span class="gate-status">Pending</span>
+              </div>
+              <div class="gate-item" data-status="pending">
+                <span class="gate-name">Fraud Score Low</span>
+                <span class="gate-status">Pending</span>
+              </div>
+              <div class="gate-item" data-status="pending">
+                <span class="gate-name">KYC Identity Passed</span>
+                <span class="gate-status">Pending</span>
+              </div>
+              <div class="gate-item" data-status="pending">
+                <span class="gate-name">Sanctions List Clear</span>
+                <span class="gate-status">Pending</span>
+              </div>
+              <div class="gate-item" data-status="pending">
+                <span class="gate-name">Settlement Pre-Auth</span>
+                <span class="gate-status">Pending</span>
+              </div>
+              <div class="gate-item" data-status="pending">
+                <span class="gate-name">Ledger Write Access</span>
+                <span class="gate-status">Pending</span>
+              </div>
             </div>
           </div>
         </div>
@@ -227,11 +274,11 @@
         </div>
         <div class="platform-console">
           <div class="tab-buttons" role="tablist" aria-label="Platform capability tabs">
-            <button class="tab-button active" type="button" data-tab="deploy">Deploy</button>
-            <button class="tab-button" type="button" data-tab="observe">Observe</button>
-            <button class="tab-button" type="button" data-tab="secure">Secure</button>
+            <button class="tab-button active" type="button" data-tab="deploy" role="tab" aria-selected="true" aria-controls="deploy">Deploy</button>
+            <button class="tab-button" type="button" data-tab="observe" role="tab" aria-selected="false" aria-controls="observe">Observe</button>
+            <button class="tab-button" type="button" data-tab="secure" role="tab" aria-selected="false" aria-controls="secure">Secure</button>
           </div>
-          <div class="tab-panel active" id="deploy">
+          <div class="tab-panel active" id="deploy" role="tabpanel">
             <h3>Progressive release engine</h3>
             <p>Canary releases, rollback checks, artifact traceability, and approval gates for controlled financial deployments.</p>
             <div class="pipeline">
@@ -241,7 +288,7 @@
               <span>Release</span>
             </div>
           </div>
-          <div class="tab-panel" id="observe">
+          <div class="tab-panel" id="observe" role="tabpanel">
             <h3>Real-time service telemetry</h3>
             <p>Golden signals, synthetic journeys, transaction latency, and error budgets displayed for fast decisions.</p>
             <div class="mini-metrics">
@@ -249,7 +296,7 @@
               <span><strong>0.01%</strong> error rate</span>
             </div>
           </div>
-          <div class="tab-panel" id="secure">
+          <div class="tab-panel" id="secure" role="tabpanel">
             <h3>Policy-as-code guardrails</h3>
             <p>Infrastructure checks, encrypted secrets, identity boundaries, and audit evidence built into every release.</p>
             <div class="mini-metrics">
@@ -305,6 +352,10 @@
       <span>FinOps Domain</span>
       <span><a href="about.html">About</a> / <a href="profile.html">Profile</a> / <a href="services.html">Services</a> / <a href="projects.html">Projects</a> / <a href="contact.html">Contact</a></span>
     </footer>
+
+    <a href="#top" id="scrollTopBtn" class="scroll-top-btn" title="Scroll to top" aria-label="Scroll to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </a>
 
     <script src="script.js"></script>
   </body>

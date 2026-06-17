@@ -4,10 +4,125 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact | FinOps Domain</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self';" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Advanced Contact Form Styles */
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        background: rgba(255, 255, 255, 0.02);
+        padding: 2rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 4px 24px -8px rgba(0, 0, 0, 0.5);
+      }
+      .contact-form label {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        font-weight: 500;
+        font-size: 0.875rem;
+        color: #94a3b8;
+        letter-spacing: 0.025em;
+      }
+      .contact-form input,
+      .contact-form select,
+      .contact-form textarea {
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        padding: 0.85rem 1rem;
+        color: #e2e8f0;
+        font-family: inherit;
+        font-size: 1rem;
+        transition: all 0.25s ease;
+        outline: none;
+      }
+      .contact-form input::placeholder,
+      .contact-form textarea::placeholder {
+        color: #475569;
+      }
+      .contact-form input:focus,
+      .contact-form select:focus,
+      .contact-form textarea:focus {
+        background: rgba(14, 165, 233, 0.05);
+        border-color: #0ea5e9;
+        box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+      }
+      .contact-form input:hover:not(:focus),
+      .contact-form select:hover:not(:focus),
+      .contact-form textarea:hover:not(:focus) {
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+      /* Custom Select Dropdown Arrow */
+      .contact-form select {
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 1em;
+        cursor: pointer;
+      }
+      .contact-form select option {
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      /* Direct Contact Highlight Styles */
+      .highlight-contact {
+        background: rgba(14, 165, 233, 0.08);
+        border: 1px solid rgba(14, 165, 233, 0.3);
+        padding: 1.25rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .highlight-contact::before {
+        content: "";
+        position: absolute;
+        top: 0; left: -100%; width: 50%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.2), transparent);
+        transition: left 0.6s ease;
+      }
+      .highlight-contact:hover::before {
+        left: 100%;
+      }
+      .contact-name {
+        display: block;
+        font-size: 1.35rem;
+        font-weight: 800;
+        background: linear-gradient(90deg, #8df5c8, #0ea5e9);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.75rem;
+      }
+      .email-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #e2e8f0;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 0.6rem 1rem;
+        background: rgba(0, 0, 0, 0.25);
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.25s ease;
+      }
+      .email-link:hover {
+        background: rgba(14, 165, 233, 0.15);
+        border-color: #0ea5e9;
+        box-shadow: 0 0 16px rgba(14, 165, 233, 0.3);
+        transform: translateY(-2px);
+      }
+    </style>
   </head>
   <body>
     <header class="site-header page-header">
@@ -29,14 +144,22 @@
       </section>
       <section class="contact-section">
         <form class="contact-form" id="contactForm">
-          <label>Name<input type="text" name="name" placeholder="Your name" required /></label>
-          <label>Email<input type="email" name="email" placeholder="you@example.com" required /></label>
+          <label>Name<input type="text" name="name" placeholder="Your name" required maxlength="60" pattern="^[a-zA-Z\s\.\-]+$" title="Letters, spaces, hyphens, and periods only" /></label>
+          <label>Email<input type="email" name="email" placeholder="you@example.com" required maxlength="100" /></label>
           <label>Project Type<select name="type"><option>Banking application</option><option>Payment platform</option><option>Cloud migration</option><option>DevSecOps setup</option></select></label>
-          <label>Message<textarea name="message" rows="5" placeholder="Tell us what you want to build"></textarea></label>
+          <label>Message<textarea name="message" rows="5" placeholder="Tell us what you want to build" required maxlength="1000"></textarea></label>
           <button class="button primary" type="submit">Prepare Request</button>
           <p class="form-status" id="formStatus" role="status"></p>
         </form>
         <aside class="contact-panel">
+          <h2>Direct Contact</h2>
+          <div class="highlight-contact">
+            <strong class="contact-name">Prasanth Nanneboina</strong>
+            <a href="mailto:nprasanth1014@gmail.com" class="email-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8df5c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              nprasanth1014@gmail.com
+            </a>
+          </div>
           <h2>Project Checklist</h2>
           <div class="gate-list">
             <span>Application domain</span>
@@ -49,6 +172,9 @@
       </section>
     </main>
     <footer class="site-footer"><span>FinOps Domain</span><span>Secure financial platform delivery</span></footer>
+    <a href="#top" id="scrollTopBtn" class="scroll-top-btn" title="Scroll to top" aria-label="Scroll to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </a>
     <script src="script.js"></script>
   </body>
 </html>
