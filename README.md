@@ -19,9 +19,10 @@ A premium, high-performance portfolio website built for **Prasanth Nanneboina**,
 ## ✨ What This Project Features
 
 This static website goes beyond a standard portfolio by incorporating advanced, GPU-accelerated UI techniques without the bloat of heavy frameworks:
-- **Interactive Fintech Dashboard**: A holographic, end-to-end payment transaction map (Client App -> API Gateway -> Risk Engine -> Core Ledger) built entirely with CSS and SVG.
-- **Live Compliance Gates**: Animated command center sequences that simulate real-time AML, Fraud, and KYC security checks.
-- **Premium UI Effects**: Glassmorphism floating navigation, 3D hover-tilt buttons, custom dark scrollbars, and terminal typewriter effects.
+- **Reactive Fintech Dashboard**: A holographic, end-to-end payment transaction map that reacts to risk levels. High-risk states trigger "Red Alerts," changing data flow visuals and synthesizing auditory warnings via the **Web Audio API**.
+- **Dynamic Compliance Gates**: Real-time simulation of AML, Fraud, and KYC security checks that dynamically pass or fail based on the system's calculated risk score.
+- **Advanced 3D Interactivity**: Interactive 3D hover-tilt effects on buttons and service cards using perspective-based CSS transforms.
+- **Premium UI Effects**: Glassmorphism floating navigation, custom dark scrollbars, and terminal typewriter effects.
 - **Dynamic Backgrounds**: Section-specific animated data nodes, radar sweeps, and floating cybernetic orbs.
 - **Hardened Security**: Client-side protected with strict Content-Security-Policy (CSP) headers and HTML5 input validation.
 
@@ -29,7 +30,15 @@ This static website goes beyond a standard portfolio by incorporating advanced, 
 
 - HTML
 - CSS
-- Vanilla JavaScript
+- Vanilla JavaScript (Web Audio API, Intersection Observer, requestAnimationFrame)
+- Apache Maven (`pom.xml`) for CI/CD integration
+
+## 🏗️ Enterprise Integration
+
+This project includes a `pom.xml` file, allowing it to be managed within a standard **Maven** build lifecycle. This is a critical feature for Financial Services DevOps, as it enables:
+- **Standardized Pipelines**: Easy integration with enterprise CI/CD tools like Jenkins or Bamboo.
+- **Build Orchestration**: Automated management of frontend dependencies and build tasks within a Java-based ecosystem.
+- **Security Compliance**: Readiness for automated security scanning tools (e.g., SonarQube, Nexus IQ) triggered via Maven.
 
 ## 🚀 End Point & Deployment
 
