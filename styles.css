@@ -1177,6 +1177,11 @@ h3 {
   filter: drop-shadow(0 0 8px var(--green));
   stroke-dasharray: 50 500; /* length of dash, length of gap */
   animation: moveData 4s linear infinite;
+  transition: stroke 0.4s ease, filter 0.4s ease;
+}
+.advanced-animated-flow.risk-high .flow-data {
+  stroke: var(--red);
+  filter: drop-shadow(0 0 8px var(--red));
 }
 .flow-data:nth-of-type(4) {
   animation-delay: -1.5s;
@@ -1304,6 +1309,28 @@ h3 {
   color: #081222;
   background: var(--green);
   box-shadow: 0 0 12px var(--green);
+}
+
+/* Status: Failed */
+.gate-item[data-status="failed"] {
+  border-color: rgba(225, 77, 77, 0.3);
+}
+.gate-item[data-status="failed"] .gate-name {
+  color: rgba(255, 255, 255, 0.9);
+}
+.gate-item[data-status="failed"] .gate-status {
+  color: var(--red);
+}
+.gate-item[data-status="failed"] .gate-status::before {
+  content: "×";
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  line-height: 10px;
+  font-weight: 700;
+  color: #081222;
+  background: var(--red);
+  box-shadow: 0 0 12px var(--red);
 }
 
 .split-section {

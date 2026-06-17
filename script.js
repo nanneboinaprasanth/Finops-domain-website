@@ -48,33 +48,102 @@ document.querySelectorAll(".tab-button").forEach((button) => {
   });
 });
 
+let lastRiskCategory = "";
+
+function playRiskAlert() {
+  const context = new (window.AudioContext || window.webkitAudioContext)();
+  const oscillator = context.createOscillator();
+  const gain = context.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.setValueAtTime(220, context.currentTime); // Low-mid frequency alert
+  oscillator.connect(gain);
+  gain.connect(context.destination);
+
+  gain.gain.setValueAtTime(0, context.currentTime);
+  gain.gain.linearRampToValueAtTime(0.1, context.currentTime + 0.05);
+  gain.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.5);
+
+  oscillator.start();
+  oscillator.stop(context.currentTime + 0.5);
+}
+
 function updateRisk(value) {
   const score = Number(value);
   riskScore.textContent = score;
   riskRing.style.setProperty("--score", score);
+  const flowContainer = document.querySelector(".advanced-animated-flow");
+
+  let currentCategory = "";
 
   if (score >= 76) {
-    riskLabel.textContent = "Low";
+    currentCategory = "Low";
+    flowContainer?.classList.remove("risk-high");
     riskRing.style.background =
       `radial-gradient(circle, #081222 58%, transparent 60%),
       conic-gradient(#0f8f65 ${score}%, rgba(255, 255, 255, 0.12) 0)`;
   } else if (score >= 52) {
-    riskLabel.textContent = "Watch";
+    currentCategory = "Watch";
+    flowContainer?.classList.remove("risk-high");
     riskRing.style.background =
       `radial-gradient(circle, #081222 58%, transparent 60%),
       conic-gradient(#c0831e ${score}%, rgba(255, 255, 255, 0.12) 0)`;
   } else {
-    riskLabel.textContent = "High";
+    currentCategory = "High";
+    flowContainer?.classList.add("risk-high");
     riskRing.style.background =
       `radial-gradient(circle, #081222 58%, transparent 60%),
       conic-gradient(#e14d4d ${score}%, rgba(255, 255, 255, 0.12) 0)`;
   }
+
+  riskLabel.textContent = currentCategory;
+
+  // Only play sound if we just entered the High category
+  if (currentCategory === "High" && lastRiskCategory !== "High") {
+    playRiskAlert();
+  }
+  lastRiskCategory = currentCategory;
+
+  // Trigger the compliance check!
+  runComplianceCheck(score);
 }
 
 if (riskSlider && riskScore && riskLabel && riskRing) {
   riskSlider.addEventListener("input", (event) => updateRisk(event.target.value));
   updateRisk(riskSlider.value);
 }
+
+const runComplianceCheck = (currentRiskScore) => {
+  const gateList = document.querySelector("#gateList");
+  if (!gateList) return;
+
+  const gateItems = gateList.querySelectorAll(".gate-item");
+  const gateStatusLabels = {
+    checking: "Checking...",
+    passed: "Passed",
+    failed: "Failed",
+  };
+
+  let delay = 0;
+  gateItems.forEach((item) => {
+    const statusEl = item.querySelector(".gate-status");
+    setTimeout(() => {
+      item.dataset.status = "checking";
+      if (statusEl) statusEl.textContent = gateStatusLabels.checking;
+
+      let passes = true;
+      if (currentRiskScore < 52) passes = Math.random() > 0.4;
+      else if (currentRiskScore < 76) passes = Math.random() > 0.15;
+
+      setTimeout(() => {
+        const finalStatus = passes ? "passed" : "failed";
+        item.dataset.status = finalStatus;
+        if (statusEl) statusEl.textContent = gateStatusLabels[finalStatus];
+      }, 800 + Math.random() * 400);
+    }, delay);
+    delay += 150;
+  });
+};
 
 const revealObserver = new IntersectionObserver(
   (entries) => {
@@ -246,46 +315,3 @@ document.querySelectorAll(".button").forEach(button => {
     button.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1) translateY(0)';
   });
 });
-
-// --- ANIMATED COMPLIANCE GATES ---
-const commandCenter = document.querySelector("#command");
-const gateList = document.querySelector("#gateList");
-
-if (commandCenter && gateList) {
-  const gateItems = gateList.querySelectorAll(".gate-item");
-  const gateStatusLabels = {
-    pending: "Pending",
-    checking: "Checking...",
-    passed: "Passed",
-  };
-
-  const gateObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          let delay = 0;
-          gateItems.forEach((item) => {
-            setTimeout(() => {
-              const statusEl = item.querySelector(".gate-status");
-
-              // Set to checking
-              item.dataset.status = "checking";
-              if (statusEl) statusEl.textContent = gateStatusLabels.checking;
-
-              // Set to passed after a delay
-              setTimeout(() => {
-                item.dataset.status = "passed";
-                if (statusEl) statusEl.textContent = gateStatusLabels.passed;
-              }, 1000 + Math.random() * 500); // Randomize pass time slightly
-            }, delay);
-            delay += 300; // Stagger the start of each check
-          });
-          observer.unobserve(commandCenter); // Run only once
-        }
-      });
-    },
-    { threshold: 0.6 } // Trigger when 60% of the section is visible
-  );
-
-  gateObserver.observe(commandCenter);
-}
