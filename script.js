@@ -4,20 +4,23 @@ const riskSlider = document.querySelector("#riskSlider");
 const riskScore = document.querySelector("#riskScore");
 const riskLabel = document.querySelector("#riskLabel");
 const riskRing = document.querySelector(".risk-ring");
+const scrollTopBtn = document.querySelector("#scrollTopBtn");
 
-if (header) {
+if (header || heroImage || scrollTopBtn) {
   let isScrolling = false;
   window.addEventListener("scroll", () => {
     if (!isScrolling) {
       window.requestAnimationFrame(() => {
         const scrollY = window.scrollY;
 
+        // Scroll to top button visibility
+        if (scrollTopBtn) {
+          scrollTopBtn.classList.toggle("visible", scrollY > 300);
+        }
+
         // Header background logic
-        const compact = scrollY > 24;
-        if (compact) {
-          header.classList.add("compact");
-        } else {
-          header.classList.remove("compact");
+        if (header) {
+          header.classList.toggle("compact", scrollY > 24);
         }
 
         // Hero image parallax effect
@@ -49,23 +52,31 @@ document.querySelectorAll(".tab-button").forEach((button) => {
 });
 
 let lastRiskCategory = "";
+let audioCtx = null;
 
 function playRiskAlert() {
-  const context = new (window.AudioContext || window.webkitAudioContext)();
-  const oscillator = context.createOscillator();
-  const gain = context.createGain();
+  // Lazy initialize AudioContext on user interaction
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+
+  const oscillator = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
 
   oscillator.type = "sine";
-  oscillator.frequency.setValueAtTime(220, context.currentTime); // Low-mid frequency alert
+  oscillator.frequency.setValueAtTime(220, audioCtx.currentTime); 
   oscillator.connect(gain);
-  gain.connect(context.destination);
+  gain.connect(audioCtx.destination);
 
-  gain.gain.setValueAtTime(0, context.currentTime);
-  gain.gain.linearRampToValueAtTime(0.1, context.currentTime + 0.05);
-  gain.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.5);
+  gain.gain.setValueAtTime(0, audioCtx.currentTime);
+  gain.gain.linearRampToValueAtTime(0.1, audioCtx.currentTime + 0.05);
+  gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
 
   oscillator.start();
-  oscillator.stop(context.currentTime + 0.5);
+  oscillator.stop(audioCtx.currentTime + 0.5);
 }
 
 function updateRisk(value) {
@@ -269,18 +280,7 @@ document.querySelectorAll(".card, .project-card, .ops-panel").forEach((card) => 
 });
 
 // --- SCROLL TO TOP BUTTON ---
-const scrollTopBtn = document.querySelector("#scrollTopBtn");
-
 if (scrollTopBtn) {
-  // Show/hide button based on scroll position
-  window.addEventListener("scroll", () => {
-    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-      scrollTopBtn.classList.add("visible");
-    } else {
-      scrollTopBtn.classList.remove("visible");
-    }
-  }, { passive: true }); // Use passive listener for performance
-
   // Scroll to top on click
   scrollTopBtn.addEventListener("click", (e) => {
     e.preventDefault(); // Prevent default anchor behavior
